@@ -23,7 +23,6 @@ import SignUp from './Pages/SignUp/SignUp'
 import TrainListCard from './Components/TrainListCard/TrainListCard'
 import Spinner from './Components/Spinner/Spinner'
 import StationSearch from './Components/StationSearch'
-import Calling from './Components/Calling'
 
 
 const login = lazy(() => import('./Pages/LoginPage'));
@@ -77,7 +76,6 @@ function App() {
           {/* <Route path='/pages' element={<SeachPage />} />
         <Route path='/popup' element={<PopUp />} /> */}
           <Route path='/' element={<SignUp />} />
-          <Route path='/calling' element={<Calling />} />
 
           <Route element={<AutheticationRoute />}>
             <Route path="/trainsearch" element={<TrainSearch />} />
