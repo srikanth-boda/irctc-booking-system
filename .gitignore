@@ -1,0 +1,8 @@
+# Dependency folder (never commit this)
+node_modules/
+
+# Environment variables containing private keys/passwords
+.env
+
+# Log files
+*.log

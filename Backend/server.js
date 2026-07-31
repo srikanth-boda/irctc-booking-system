@@ -19,15 +19,20 @@
 //   console.log("server started", PORT);
 // });
 
+require("dotenv").config();
 const express = require("express");
 const { MongoClient } = require("mongodb");
 const cors = require("cors");
+const connectDB = require("./config/db")
+const routes = require("./routes/userRouter")
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use("/user", routes)
 
-const mongodbUrl = "mongodbURl";
-const client = new MongoClient(mongodbUrl);
+
+// const mongodbUrl = "mongodbUrl"
+// const client = new MongoClient(mongodbUrl);
 
 
 
@@ -210,21 +215,21 @@ try {
 
 //Database connection 
 
-let db;
+// let db;
 
-async function connectiondb() {
-  try {
-    await client.connect(); //After connect(), client represents your connection to your MongoDB server
-    db = client.db("IRCTC_APP"); // From my MongoDB server, give me access to the database called IRCTC_APP
-    console.log("Database connected successfully");
-    // const details = await (await db.collection('TEST').find().toArray()).map((ele)=>ele.username)
-    // console.log("details", details)
-  } catch (error) {
-    console.log("error message", error.message);
-  }
-}
+// async function connectiondb() {
+//   try {
+//     await client.connect(); //After connect(), client represents your connection to your MongoDB server
+//     db = client.db("IRCTC_APP"); // From my MongoDB server, give me access to the database called IRCTC_APP
+//     console.log("Database connected successfully");
+//     // const details = await (await db.collection('TEST').find().toArray()).map((ele)=>ele.username)
+//     // console.log("details", details)
+//   } catch (error) {
+//     console.log("error message", error.message);
+//   }
+// }
 
-connectiondb().then(() => {
+connectDB().then(() => {
   app.listen(3200, () => {
     console.log("server running", 3200);
   });
