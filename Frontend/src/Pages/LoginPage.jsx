@@ -45,30 +45,36 @@ function LoaginPage() {
         try {
             e.preventDefault();
 
-            const response = await axios.post("http://localhost:3200/api/login",userdetails )
+            const response = await axios.post("http://localhost:3200/user/login", userdetails)
             console.log("response from backend", response.data)
-            const validUserName = "srikanth";
-            const validPassword = "test@123";
-            const getUsername = localStorage.getItem("username");
-            // const gettoken = localStorage.getItem("token");
-
-            if (userdetails.username === "" && userdetails.password === "") {
-                setErrorMessage("plase fill these details");
-                return;
+            console.log("response", response)
+            if (response.data.success) {
+                navigate('/train-search')
+            } else {
+                console.log("the user entered invalid credentials")
             }
-            if (userdetails.username === getUsername && userdetails.password === validPassword) {
-                // const username = localStorage.setItem("username", userdetails.username);
-                // const password = sessionStorage.setItem("password", userdetails.password)
+            // const validUserName = "srikanth";
+            // const validPassword = "test@123";
+            // const getUsername = localStorage.8("username");
+            // // const gettoken = localStorage.getItem("token");
 
-                setIsLoginedIn(true);
-                setErrorMessage("");
-                navigate("/train-search", {
-                    state: {
-                        loggedInUser: userdetails.username
-                    },
-                    replace: true
-                })
-            }
+            // if (userdetails.username === "" && userdetails.password === "") {
+            //     setErrorMessage("plase fill these details");
+            //     return;
+            // }
+            // if (userdetails.username === getUsername && userdetails.password === validPassword) {
+            //     // const username = localStorage.setItem("username", userdetails.username);
+            //     // const password = sessionStorage.setItem("password", userdetails.password)
+
+            //     setIsLoginedIn(true);
+            //     setErrorMessage("");
+            //     navigate("/train-search", {
+            //         state: {
+            //             loggedInUser: userdetails.username
+            //         },
+            //         replace: true
+            //     })
+            // }
         }
         catch (error) {
             setErrorMessage("invalid username and pasword")
