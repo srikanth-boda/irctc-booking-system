@@ -181,7 +181,9 @@ function BookTicket() {
       try {
         dispatch(setLoading(true))
 
-        const response = await axios.get(`http://localhost:3200/api/trains?from=${ticketSearch.From}&to=${ticketSearch.To}`
+        const response = await axios.get(
+          `https://api.railradar.in/v1/trains/between/UJN/INDB?date=2026-06-22` ,
+          { headers: { "Authorization": "Bearer rg_b572ba3e11564a46b01c6e131c122831" } }
         );
         // const data = await response;
         console.log("data", response.data);
