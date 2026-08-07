@@ -111,7 +111,7 @@ function BookTicket() {
   useEffect(() => {
     if (debouncedSearch) {
       console.log("Fetching API results for:", debouncedSearch);
-      fetchdata()
+      // fetchdata()
       // Run your fetch/axios function here
     }
   }, [debouncedSearch]);
@@ -181,10 +181,7 @@ function BookTicket() {
       try {
         dispatch(setLoading(true))
 
-        const response = await axios.get(
-          `https://api.railradar.in/v1/trains/between/UJN/INDB?date=2026-06-22` ,
-          { headers: { "Authorization": "Bearer rg_b572ba3e11564a46b01c6e131c122831" } }
-        );
+        const response = await axios.post( "http://localhost:3200/user/trains", ticketSearch);
         // const data = await response;
         console.log("data", response.data);
         dispatch(feeddata(response.data))

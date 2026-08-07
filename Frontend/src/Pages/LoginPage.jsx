@@ -47,6 +47,8 @@ function LoaginPage() {
 
             const response = await axios.post("http://localhost:3200/user/login", userdetails)
             console.log("response from backend", response.data)
+            console.log("response jwt  token", response.data.token)
+            const username = localStorage.setItem("token", response.data.token);
             console.log("response", response)
             if (response.data.success) {
                 navigate('/train-search')
@@ -155,7 +157,7 @@ function LoaginPage() {
                     <a className="text-blue-600 underline" href="#">Forgot Password</a>
                 </div>
                 <button type="submit" className="w-full mb-3 bg-indigo-500 hover:bg-indigo-600/90 transition py-2.5 rounded-3xl text-white font-medium" >Log In</button>
-                <p className="text-center mt-4">{state === "login" ? "Don't have an account?" : "Already have an account?"}<a href="/Signup" className="text-blue-500 underline">Signup</a></p>
+                <p className="text-center mt-4">{state === "login" ? "Don't have an account?" : "Already have an account?"}<a href="/" className="text-blue-500 underline">Signup</a></p>
             </form>
 
 
