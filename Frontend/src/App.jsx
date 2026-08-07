@@ -23,6 +23,7 @@ import SignUp from './Pages/SignUp/SignUp'
 import TrainListCard from './Components/TrainListCard/TrainListCard'
 import Spinner from './Components/Spinner/Spinner'
 import StationSearch from './Components/StationSearch'
+import Bookings from './Components/Bookings/Bookings'
 
 
 const login = lazy(() => import('./Pages/LoginPage'));
@@ -66,7 +67,7 @@ function App() {
 
   return (
     <>
-   
+
 
 
 
@@ -76,15 +77,16 @@ function App() {
           {/* <Route path='/pages' element={<SeachPage />} />
         <Route path='/popup' element={<PopUp />} /> */}
           <Route path='/' element={<SignUp />} />
+          <Route path="/bookings/:trainId" element={<Bookings />} />
 
-          <Route element={<AutheticationRoute />}>
+          {/* <Route element={<AutheticationRoute />}>        protected  or provate routes  */}   
             <Route path="/trainsearch" element={<TrainSearch />} />
             <Route path='/bookingpage' element={<BookingPage />} />
             <Route path="/train-search" element={<BookTicket />} />
             <Route path='/reder-train-result' element={<TrainListCard />} />
             <Route path='/navbar' element={<NavBar />} />
 
-          </Route>
+           {/* </Route>  */}
         </Routes>
       </Suspense>
 

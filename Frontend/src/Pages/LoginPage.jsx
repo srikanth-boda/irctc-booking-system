@@ -45,30 +45,38 @@ function LoaginPage() {
         try {
             e.preventDefault();
 
-            const response = await axios.post("http://localhost:3200/api/login",userdetails )
+            const response = await axios.post("http://localhost:3200/user/login", userdetails)
             console.log("response from backend", response.data)
-            const validUserName = "srikanth";
-            const validPassword = "test@123";
-            const getUsername = localStorage.getItem("username");
-            // const gettoken = localStorage.getItem("token");
-
-            if (userdetails.username === "" && userdetails.password === "") {
-                setErrorMessage("plase fill these details");
-                return;
+            console.log("response jwt  token", response.data.token)
+            const username = localStorage.setItem("token", response.data.token);
+            console.log("response", response)
+            if (response.data.success) {
+                navigate('/train-search')
+            } else {
+                console.log("the user entered invalid credentials")
             }
-            if (userdetails.username === getUsername && userdetails.password === validPassword) {
-                // const username = localStorage.setItem("username", userdetails.username);
-                // const password = sessionStorage.setItem("password", userdetails.password)
+            // const validUserName = "srikanth";
+            // const validPassword = "test@123";
+            // const getUsername = localStorage.8("username");
+            // // const gettoken = localStorage.getItem("token");
 
-                setIsLoginedIn(true);
-                setErrorMessage("");
-                navigate("/train-search", {
-                    state: {
-                        loggedInUser: userdetails.username
-                    },
-                    replace: true
-                })
-            }
+            // if (userdetails.username === "" && userdetails.password === "") {
+            //     setErrorMessage("plase fill these details");
+            //     return;
+            // }
+            // if (userdetails.username === getUsername && userdetails.password === validPassword) {
+            //     // const username = localStorage.setItem("username", userdetails.username);
+            //     // const password = sessionStorage.setItem("password", userdetails.password)
+
+            //     setIsLoginedIn(true);
+            //     setErrorMessage("");
+            //     navigate("/train-search", {
+            //         state: {
+            //             loggedInUser: userdetails.username
+            //         },
+            //         replace: true
+            //     })
+            // }
         }
         catch (error) {
             setErrorMessage("invalid username and pasword")
@@ -149,7 +157,7 @@ function LoaginPage() {
                     <a className="text-blue-600 underline" href="#">Forgot Password</a>
                 </div>
                 <button type="submit" className="w-full mb-3 bg-indigo-500 hover:bg-indigo-600/90 transition py-2.5 rounded-3xl text-white font-medium" >Log In</button>
-                <p className="text-center mt-4">{state === "login" ? "Don't have an account?" : "Already have an account?"}<a href="/Signup" className="text-blue-500 underline">Signup</a></p>
+                <p className="text-center mt-4">{state === "login" ? "Don't have an account?" : "Already have an account?"}<a href="/" className="text-blue-500 underline">Signup</a></p>
             </form>
 
 
