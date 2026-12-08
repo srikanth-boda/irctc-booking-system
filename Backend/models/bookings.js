@@ -24,9 +24,19 @@ const bookingSchema = new mongoose.Schema({
         }
     ],
 
+     paymentId: {
+        type:String,
+        require: true
+    },
+     
     totalPassengers:Number,
 
-    totalAmount:Number
+    totalAmount:Number,
+      
+    bookingStatus: {
+        type: String,
+        require: true
+    }
 
 },{
     timestamps:true

@@ -77,16 +77,20 @@ function App() {
           {/* <Route path='/pages' element={<SeachPage />} />
         <Route path='/popup' element={<PopUp />} /> */}
           <Route path='/' element={<SignUp />} />
-          <Route path="/bookings/:trainId" element={<Bookings />} />
 
-          {/* <Route element={<AutheticationRoute />}>        protected  or provate routes  */}   
+
+
+
+          {/* protected  or provate routes   */}
+          <Route element={<AutheticationRoute />}>
             <Route path="/trainsearch" element={<TrainSearch />} />
             <Route path='/bookingpage' element={<BookingPage />} />
             <Route path="/train-search" element={<BookTicket />} />
             <Route path='/reder-train-result' element={<TrainListCard />} />
             <Route path='/navbar' element={<NavBar />} />
+            <Route path="/bookings/:trainId" element={<Bookings />} />
 
-           {/* </Route>  */}
+          </Route>
         </Routes>
       </Suspense>
 

@@ -41,14 +41,14 @@ function LoaginPage() {
     const navigate = useNavigate();
 
     async function handleLogin(e) {
+        e.preventDefault();
 
         try {
-            e.preventDefault();
 
             const response = await axios.post("http://localhost:3200/user/login", userdetails)
-            console.log("response from backend", response.data)
-            console.log("response jwt  token", response.data.token)
-            const username = localStorage.setItem("token", response.data.token);
+            // console.log("response from backend", response.data)
+            // console.log("response jwt  token", response.data.token)
+            localStorage.setItem("token", response.data.token);
             console.log("response", response)
             if (response.data.success) {
                 navigate('/train-search')

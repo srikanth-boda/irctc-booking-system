@@ -39,4 +39,4 @@ console.log("req.body from booking",req.body)
   }
 };
 
-module.exports = booking;
+module.exports = {booking};
